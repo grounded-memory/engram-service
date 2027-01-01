@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grounded-engram-service"
+version = "0.1.0"
+description = "Grounded RDF ingestion and Engram lifecycle operations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "vendor/engram-ontology/LICENSE-CC-BY-4.0.txt"]
+dependencies = ["rdflib>=7.1,<8", "pyshacl>=0.26,<1"]
+
+[tool.setuptools]
+packages = ["grounded_engram_service", "grounded_engram_service._ontology"]
+
+[tool.setuptools.package-dir]
+grounded_engram_service = "src/grounded_engram_service"
+"grounded_engram_service._ontology" = "vendor/engram-ontology"
+
+[tool.setuptools.package-data]
+"grounded_engram_service._ontology" = ["*.ttl", "*.txt", "README.md"]
