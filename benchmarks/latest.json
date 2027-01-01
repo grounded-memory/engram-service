@@ -1,0 +1,120 @@
+{
+  "platform": "Darwin 27.2.0 arm64",
+  "python": {
+    "unified": "3.10.22",
+    "subprocess": "3.10.22"
+  },
+  "dependencies": {
+    "unified": {
+      "rdflib": "7.6.0",
+      "pyshacl": "0.40.2"
+    },
+    "subprocess": {
+      "rdflib": "7.6.0",
+      "pyshacl": "0.40.2"
+    }
+  },
+  "process_miner_revision": "13b8691f46d21b1df480ebac408e48ad41bc46d9",
+  "process_miner_dirty": false,
+  "input": {
+    "memory": "../eval/runs/exp1/loop/apply/memory-after.ttl",
+    "records": "../eval/runs/exp1/evaluation-records.ttl",
+    "triples": 3830,
+    "engrams": 24,
+    "memory_sha256": "ce614f5db1f22055a9caac774f49e80955b6c795e9f89ad1b959f32b88024943",
+    "records_sha256": "a9b25fe6907be474580889bade7087e2fb4fca0abb7de129e495df03426a2f0e"
+  },
+  "plan": {
+    "primary": "https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03",
+    "duplicate": "https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06",
+    "strength_delta": 0.1,
+    "strength_at": "2027-01-01T07:22:05+00:00",
+    "decay_and_merge_at": "2027-01-31T07:22:04+00:00"
+  },
+  "latency_runs": 5,
+  "memory_runs": 3,
+  "results": {
+    "unified": {
+      "latency_ms": {
+        "median": 1331.412,
+        "max": 1828.712,
+        "samples": [
+          1145.126,
+          1170.174,
+          1331.412,
+          1501.975,
+          1828.712
+        ]
+      },
+      "peak_python_memory_kb": {
+        "median": 7647.915,
+        "max": 7713.728,
+        "samples": [
+          7713.728,
+          7647.915,
+          7632.437
+        ]
+      }
+    },
+    "subprocess": {
+      "latency_ms": {
+        "median": 2306.062,
+        "max": 2712.563,
+        "samples": [
+          2160.394,
+          1820.349,
+          2306.062,
+          2712.563,
+          2667.947
+        ]
+      },
+      "peak_python_memory_kb": {
+        "median": 43266.184,
+        "max": 43397.467,
+        "samples": [
+          42835.092,
+          43266.184,
+          43397.467
+        ]
+      }
+    }
+  },
+  "observed": {
+    "unified": {
+      "shacl_conforms": true,
+      "decay_updates": 22,
+      "output_triples": 4590
+    },
+    "subprocess": {
+      "shacl_conforms": true,
+      "outcomes": {
+        "already applied": 13,
+        "held: no change": 7
+      },
+      "before": {
+        "engrams_by_status": {
+          "candidate": 0,
+          "active": 22,
+          "archived": 2
+        },
+        "engram_versions": 19,
+        "reconsolidations": 19
+      },
+      "after": {
+        "engrams_by_status": {
+          "candidate": 0,
+          "active": 22,
+          "archived": 2
+        },
+        "engram_versions": 19,
+        "reconsolidations": 19
+      }
+    }
+  },
+  "method": [
+    "Both paths parse the same Turtle input and write Turtle output. Unified runs in a warmed interpreter; subprocess wall time includes launching Python, imports, reading evaluation records, validation and writing the JSON report.",
+    "Unified selects a same-tenant pair by content token overlap for the merge benchmark; it is not asserting a production deduplication decision.",
+    "This is a comparison of different workflows, not an equivalent-work speedup. The exp1 default is already gated: apply-gates replays evaluation decisions and runs its additional verifier; it does not run decay or merge.",
+    "tracemalloc measures Python allocations, not RSS. The unified window starts just before the operation in a warm process; the subprocess window starts in the real child via sitecustomize (before application imports), and excludes the driver process."
+  ]
+}
