@@ -12,6 +12,9 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "vendor/engram-ontology/LICENSE-CC-BY-4.0.txt"]
 dependencies = ["rdflib>=7.1,<8", "pyshacl>=0.26,<1"]
 
+[project.scripts]
+engram-service = "grounded_engram_service.cli:main"
+
 [tool.setuptools]
 packages = ["grounded_engram_service", "grounded_engram_service._ontology"]
 
