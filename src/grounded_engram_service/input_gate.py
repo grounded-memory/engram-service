@@ -96,6 +96,7 @@ def ingest_claim(
     payload = Literal(key(source, claim.content, claim.quote, trust, str(score.normalize())))
     if (raw, None, None) in graph and (
         (raw, RDF.type, ENG.RawEvent) not in graph
+        or set(graph.objects(raw, ENG.immutable)) != {Literal(True)}
         or set(graph.objects(raw, ENG.content)) != {Literal(current.text)}
         or set(graph.objects(raw, ENG.tenant)) != {owner}
     ):

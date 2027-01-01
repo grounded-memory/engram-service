@@ -91,7 +91,7 @@ def _parse(path):
     if not end:
         raise ValueError("Unterminated frontmatter")
     fields = {}
-    for line in header.splitlines():
+    for line in header.split("\n"):
         name, _, value = line.partition(":")
         if name in fields or not re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", name):
             raise ValueError(f"Invalid or duplicate field: {name}")
